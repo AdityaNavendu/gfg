@@ -63,9 +63,9 @@ C++
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 7.6 MB  
-**Submitted:** 2026-12-05T00:30:29.794Z  
+**Runtime:** 69 ms (beats 53.61%)  
+**Memory:** 55.2 MB (beats 80.93%)  
+**Submitted:** 2026-12-05T00:31:13.291Z  
 
 ```cpp
 class Solution {
@@ -74,7 +74,8 @@ public:
         string ans;
 
         for(char c : s) {
-            if(!ans.empty() && abs(ans.back()-c) == 1) {
+            if(!ans.empty() && 
+              (abs(ans.back()-c) == 1 || abs(ans.back()-c) == 25)) {
                 ans.pop_back();
             }
             else {
