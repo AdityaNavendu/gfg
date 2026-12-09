@@ -67,7 +67,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:04:27.331Z  
+**Submitted:** 2026-12-09T15:05:29.671Z  
 
 ```c_cpp
 /*===============================================================*
@@ -384,9 +384,79 @@ void dfs(int node, vector<int>&adj, vector<int>& vis){
     }
 }
 */
-void solve(){
 
+void solve(){
+    int n,m;
+    cin >> n >> m;
+
+    vll a(n),b(m);
+    input(a,n);
+    input(b,m);
+
+    sort(all(a));
+    sort(rall(b));
+
+    vll pre(m+1,0);
+
+    for(int i=0; i<m; i++){
+        pre[i+1]=pre[i]+b[i];
+    }
+
+    ll ans=m+1;
+
+    int l=1,r=m;
+
+    while(l<=r){
+        int mid=(l+r)/2;
+
+        if(pre[mid]>=n){
+            ans=mid;
+            r=mid-1;
+        }else{
+            l=mid+1;
+        }
+    }
+
+    for(int i=0; i<m; i++){
+
+        int cnt=n-(upper_bound(all(a),b[i])-a.begin());
+
+        if(cnt==0){
+            ans=min(ans,1LL);
+            continue;
+        }
+
+        if(pre[m]-b[i]<cnt)
+            continue;
+
+        l=0;
+        r=m-1;
+
+        while(l<=r){
+            int mid=(l+r)/2;
+
+            ll sum;
+
+            if(mid<=i)
+                sum=pre[mid];
+            else
+                sum=pre[mid+1]-b[i];
+
+            if(sum>=cnt)
+                r=mid-1;
+            else
+                l=mid+1;
+        }
+
+        ans=min(ans,1LL+l+1);
+    }
+
+    if(ans==m+1)
+        cout << -1 << endl;
+    else
+        cout << ans << endl;
 }
+
 
 //----------------------- Main -------------------------//
 
