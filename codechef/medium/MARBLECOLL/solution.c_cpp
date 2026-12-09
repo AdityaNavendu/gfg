@@ -312,24 +312,30 @@ void dfs(int node, vector<int>&adj, vector<int>& vis){
     }
 }
 */
+
 void solve(){
-int n;
-std::cin >> n;
-vll a(n);
-input(a,n);
-ll c=0;
-ll s=0;
-int p=*std::min_element(a.begin(), a.end());
-for(int x:a){
-  if(p<2*x){
-    c++;
-  }else{
-    s+=x;
-  }
+    int n;
+    cin >> n;
+
+    vll a(n);
+    input(a,n);
+
+    ll c=0, s=0;
+    ll p=*min_element(all(a));
+
+    for(int x:a){
+        if(x>2*p){
+            c++;
+        }else{
+            s+=x;
+        }
+    }
+
+    s += c*2*p;
+
+    cout << s << endl;
 }
-s+=(p*(c*2)+1);
-std::cout << s << std::endl;
-}
+
 
 //----------------------- Main -------------------------//
 
