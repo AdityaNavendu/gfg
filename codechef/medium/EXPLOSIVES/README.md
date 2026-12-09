@@ -67,7 +67,7 @@ Output
 **Language:** c_cpp  
 **Runtime:** N/A  
 **Memory:** N/A  
-**Submitted:** 2026-12-09T15:05:29.671Z  
+**Submitted:** 2026-12-09T15:06:29.235Z  
 
 ```c_cpp
 /*===============================================================*
@@ -448,7 +448,7 @@ void solve(){
                 l=mid+1;
         }
 
-        ans=min(ans,1LL+l+1);
+        ans=min(ans,1LL+l+1-1);
     }
 
     if(ans==m+1)
