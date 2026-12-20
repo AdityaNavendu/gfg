@@ -68,9 +68,9 @@ Explanation: The sum of all subarray ranges of nums is 59.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 9.1 MB  
-**Submitted:** 2026-12-20T19:20:29.088Z  
+**Runtime:** 16 ms (beats 19.95%)  
+**Memory:** 13.9 MB (beats 82.72%)  
+**Submitted:** 2026-12-20T19:20:33.502Z  
 
 ```cpp
 class Solution {
