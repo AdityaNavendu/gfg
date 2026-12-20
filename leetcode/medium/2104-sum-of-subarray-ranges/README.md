@@ -68,9 +68,9 @@ Explanation: The sum of all subarray ranges of nums is 59.
 ## Solution
 
 **Language:** C++  
-**Runtime:** 254 ms  
+**Runtime:** 0 ms  
 **Memory:** 9.1 MB  
-**Submitted:** 2026-12-20T19:19:43.042Z  
+**Submitted:** 2026-12-20T19:20:29.088Z  
 
 ```cpp
 class Solution {
@@ -80,9 +80,11 @@ public:
         long long c=0;
 
         for(int i=0; i<n; i++){
-            for(int j=0; j<=i; j++){
-                int p=*min_element(nums.begin()+j,nums.begin()+i+1);
-                int q=*max_element(nums.begin()+j,nums.begin()+i+1);
+            int p=nums[i], q=nums[i];
+
+            for(int j=i; j<n; j++){
+                p=min(p,nums[j]);
+                q=max(q,nums[j]);
                 c+=q-p;
             }
         }
