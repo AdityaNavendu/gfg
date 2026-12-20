@@ -5,9 +5,11 @@ public:
         long long c=0;
 
         for(int i=0; i<n; i++){
-            for(int j=0; j<=i; j++){
-                int p=*min_element(nums.begin()+j,nums.begin()+i+1);
-                int q=*max_element(nums.begin()+j,nums.begin()+i+1);
+            int p=nums[i], q=nums[i];
+
+            for(int j=i; j<n; j++){
+                p=min(p,nums[j]);
+                q=max(q,nums[j]);
                 c+=q-p;
             }
         }
