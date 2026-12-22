@@ -53,9 +53,9 @@ Output: [8,0,4,4]
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8.4 MB  
-**Submitted:** 2026-12-22T20:06:55.976Z  
+**Runtime:** 5 ms (beats 35.52%)  
+**Memory:** 92.5 MB (beats 30.30%)  
+**Submitted:** 2026-12-22T20:07:00.452Z  
 
 ```cpp
 class Solution {
