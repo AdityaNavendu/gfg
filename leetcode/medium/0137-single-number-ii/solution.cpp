@@ -1,20 +1,13 @@
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-    int ans=0;
-    
-    for(int i=0; i<32; i++){
-        int t=(1<<i);
-        int p=0;
-        for(int x:nums){
-            if(x&t){
-                p++;
-            }
+        int ones = 0, twos = 0;
+
+        for (int num : nums) {
+            ones = (ones ^ num) & ~twos;
+            twos = (twos ^ num) & ~ones;
         }
-        if(p%3==1){
-            ans=(ans|t);
-        }
-    }
-    return ans;
+
+        return ones;
     }
 };
