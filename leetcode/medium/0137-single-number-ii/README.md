@@ -39,29 +39,22 @@ Output: 99
 ## Solution
 
 **Language:** C++  
-**Runtime:** 4 ms (beats 42.36%)  
-**Memory:** 16.3 MB (beats 32.80%)  
-**Submitted:** 2026-12-24T16:28:01.914Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 16.2 MB (beats 81.85%)  
+**Submitted:** 2026-12-24T16:28:50.063Z  
 
 ```cpp
 class Solution {
 public:
     int singleNumber(vector<int>& nums) {
-    int ans=0;
-    
-    for(int i=0; i<32; i++){
-        int t=(1<<i);
-        int p=0;
-        for(int x:nums){
-            if(x&t){
-                p++;
-            }
+        int ones = 0, twos = 0;
+
+        for (int num : nums) {
+            ones = (ones ^ num) & ~twos;
+            twos = (twos ^ num) & ~ones;
         }
-        if(p%3==1){
-            ans=(ans|t);
-        }
-    }
-    return ans;
+
+        return ones;
     }
 };
 ```
