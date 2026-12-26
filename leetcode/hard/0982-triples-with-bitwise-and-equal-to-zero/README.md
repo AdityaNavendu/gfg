@@ -56,31 +56,33 @@ Output: 27
 ## Solution
 
 **Language:** C++  
-**Runtime:** 197 ms  
-**Memory:** 11.1 MB  
-**Submitted:** 2026-12-26T23:37:15.695Z  
+**Runtime:** 432 ms (beats 20.77%)  
+**Memory:** 16.5 MB (beats 54.11%)  
+**Submitted:** 2026-12-26T23:37:21.396Z  
 
 ```cpp
 class Solution {
 public:
     int countTriplets(vector<int>& nums) {
-        int n=nums.size();
-        int ans=0;
-        for(int i=0; i<n; i++){
-            for(int j=0; j<n; j++){
-                if((nums[i]&nums[j])==0){
-                    ans+=n;
-                }else{
-                    int k=0;
-                    while(k<n){
-                        if((nums[i]&nums[j]&nums[k])==0){
-                              ans++;
-                        }
-                        k++;
-                    }
+        unordered_map<int,int> mp;
+
+        int n = nums.size();
+        int ans = 0;
+
+        for(int x : nums) {
+            for(int y : nums) {
+                mp[x & y]++;
+            }
+        }
+
+        for(int z : nums) {
+            for(auto &[x, cnt] : mp) {
+                if((x & z) == 0) {
+                    ans += cnt;
                 }
             }
         }
+
         return ans;
     }
 };
