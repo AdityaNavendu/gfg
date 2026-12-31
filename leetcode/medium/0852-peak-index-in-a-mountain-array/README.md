@@ -43,30 +43,32 @@ C++
 ## Solution
 
 **Language:** C++  
-**Runtime:** 0 ms  
-**Memory:** 8.1 MB  
-**Submitted:** 2026-12-31T23:16:53.270Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 63.4 MB (beats 55.65%)  
+**Submitted:** 2026-12-31T23:16:59.155Z  
 
 ```cpp
 class Solution {
 public:
     int peakIndexInMountainArray(vector<int>& arr) {
-        int l=0;
+        int l=1;
         int n=arr.size();
-        int r=n-1;
-        int ans=-1;
-while(l<=r){
-    int m=l+(r-l)/2;
-    if(arr[m]>arr[m-1] && arr[m]>arr[m+1]){
-            ans=m;
-            break;
-    }else if(arr[m]<arr[m-1] && arr[m]>arr[m+1]){
-        l=m+1;
-    }else{
-        r=m-1;
-    }
-}
-return ans;
+        int r=n-2;
+
+        while(l<=r){
+            int m=l+(r-l)/2;
+
+            if(arr[m]>arr[m-1] && arr[m]>arr[m+1]){
+                return m;
+            }
+            else if(arr[m]<arr[m+1]){
+                l=m+1;
+            }
+            else{
+                r=m-1;
+            }
+        }
+        return -1;
     }
 };
 ```
