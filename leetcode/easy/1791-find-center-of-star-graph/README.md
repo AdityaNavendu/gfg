@@ -43,26 +43,18 @@ Output: 1
 ## Solution
 
 **Language:** C++  
-**Runtime:** 186 ms (beats 5.03%)  
-**Memory:** 136.6 MB (beats 5.13%)  
-**Submitted:** 2026-12-31T00:41:47.064Z  
+**Runtime:** 0 ms (beats 100.00%)  
+**Memory:** 98.9 MB (beats 93.82%)  
+**Submitted:** 2026-12-31T00:42:31.412Z  
 
 ```cpp
 class Solution {
 public:
     int findCenter(vector<vector<int>>& edges) {
-        map<int,int>m;
-        for(auto it:edges){
-            m[it[0]]++;
-            m[it[1]]++;
+        if (edges[0][0] == edges[1][0] || edges[0][0] == edges[1][1]) {
+            return edges[0][0];
         }
-        int ans=-1;
-        for(auto it:m){
-            if(it.second>1){
-                ans=it.first;
-            }
-        }
-        return ans;
+        return edges[0][1];
     }
 };
 ```
