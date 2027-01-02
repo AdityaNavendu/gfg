@@ -62,7 +62,7 @@ Thus, the answer is 1.
 **Language:** C++  
 **Runtime:** 0 ms  
 **Memory:** 7.6 MB  
-**Submitted:** 2027-01-02T14:58:40.459Z  
+**Submitted:** 2027-01-02T14:59:40.575Z  
 
 ```cpp
 class Solution {
@@ -84,7 +84,7 @@ public:
         if(n%2==0){
             return p((n/2),(n/2));
         }
-        return p(((n+1)/2),(n-1)/2);
+        return p(((n+1)/2),((n-1)/2));
     }
 };
 ```
