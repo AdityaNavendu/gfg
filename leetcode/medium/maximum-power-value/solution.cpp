@@ -17,6 +17,6 @@ public:
         if(n%2==0){
             return p((n/2),(n/2));
         }
-        return p(((n+1)/2),(n-1)/2);
+        return p(((n+1)/2),((n-1)/2));
     }
 };
