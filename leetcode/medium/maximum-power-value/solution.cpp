@@ -14,9 +14,9 @@ class Solution {
     }
 public:
     int maximumPowerValue(int n) {
-        if(n%2==0){
-            return p((n/2),(n/2));
-        }
-        return p((n-1)/2,(n+1)/2);
+        int tavi=n;
+long long x=(tavi+1)/2;
+        long long y=tavi/2;
+        return p(x,y);
     }
 };
